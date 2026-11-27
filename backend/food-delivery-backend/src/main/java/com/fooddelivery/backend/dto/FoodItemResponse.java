@@ -14,4 +14,5 @@ public class FoodItemResponse {
     private String description;
     private BigDecimal price;
     private Boolean isAvailable;
+    private String imageUrl;
 }

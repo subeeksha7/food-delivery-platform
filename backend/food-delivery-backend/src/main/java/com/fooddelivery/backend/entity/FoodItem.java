@@ -39,4 +39,7 @@ public class FoodItem {
 
     @Column(name = "is_available", nullable = false)
     private Boolean isAvailable;
+
+    @Column(name = "image_url", length = 500)
+    private String imageUrl;
 }

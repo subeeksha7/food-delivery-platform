@@ -39,7 +39,7 @@ public class FoodItemService {
                         foodItem.getName(),
                         foodItem.getDescription(),
                         foodItem.getPrice(),
-                        foodItem.getIsAvailable()
+                        foodItem.getIsAvailable(),foodItem.getImageUrl()
                 ))
                 .toList();
     }
