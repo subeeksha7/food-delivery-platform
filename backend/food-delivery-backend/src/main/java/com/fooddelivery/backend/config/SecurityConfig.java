@@ -1,4 +1,3 @@
-
 package com.fooddelivery.backend.config;
 
 import org.springframework.context.annotation.Bean;
@@ -33,37 +32,37 @@ public class SecurityConfig {
             throws Exception {
 
         http
-            .csrf(csrf -> csrf.disable())
-            .httpBasic(basic -> basic.disable())
-            .formLogin(form -> form.disable())
-
-            .sessionManagement(session ->
-                session.sessionCreationPolicy(
-                        SessionCreationPolicy.STATELESS)
-            )
-
-            .authorizeHttpRequests(auth -> auth
-
-                .requestMatchers(
-                        HttpMethod.POST,
-                        "/api/customers",
-                        "/api/customers/login",
-                        "/api/auth/refresh",
-                        "/api/auth/logout"
-                ).permitAll()
-
-                .requestMatchers(
-                        HttpMethod.GET,
-                        "/api/health"
-                ).permitAll()
-
-                .anyRequest().authenticated()
-            )
-
-            .addFilterBefore(
-                    jwtAuthenticationFilter,
-                    UsernamePasswordAuthenticationFilter.class
-            );
+                .csrf(csrf -> csrf.disable())
+                .httpBasic(basic -> basic.disable())
+                .formLogin(form -> form.disable())
+                .sessionManagement(session
+                        -> session.sessionCreationPolicy(
+                                SessionCreationPolicy.STATELESS)
+                )
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/customers",
+                                "/api/customers/login",
+                                "/api/auth/refresh",
+                                "/api/auth/logout"
+                        ).permitAll()
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/health"
+                        ).permitAll()
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/restaurants",
+                                "/api/restaurants/*",
+                                "/api/restaurants/*/menu"
+                        ).permitAll()
+                        .anyRequest().authenticated()
+                )
+                .addFilterBefore(
+                        jwtAuthenticationFilter,
+                        UsernamePasswordAuthenticationFilter.class
+                );
 
         return http.build();
     }
